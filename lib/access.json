@@ -1,0 +1,7 @@
+{
+  "executive": {"label":"Ban điều hành","pages":["overview","beds","staff","inventory","equipment","reports","forecast","accounts"],"actions":["approve","department-policy","decision","settings","department","bed-slot"]},
+  "department": {"label":"Trưởng khoa","pages":["overview","beds","equipment","reports","forecast"],"actions":["arrival","beds","bed-slot","decision"]},
+  "nursing": {"label":"Điều dưỡng trưởng","pages":["staff"],"actions":["shift","decision","staff-profile"]},
+  "pharmacy": {"label":"Thủ kho / bộ phận dược","pages":["inventory"],"actions":["stock","order","receive","supply-policy","decision"]},
+  "equipment": {"label":"Quản lý thiết bị","pages":["equipment"],"actions":["equipment","maintenance","equipment-transfer","decision"]}
+}

@@ -27,15 +27,14 @@ Xây dựng một web app hỗ trợ ban quản lý bệnh viện theo dõi ti�
 | F05 | Thiết bị | Hiệu suất, trạng thái và lịch bảo trì |
 | F06 | Báo cáo | Thống kê theo khoa/ca cho 7 hoặc 14 ngày, xuất CSV |
 | F07 | DSS | Dự báo ngày mai, đề xuất theo ngưỡng và giải thích cơ sở |
-| F08 | Kiểm toán | Dữ liệu lưu D1 và nhật ký thao tác |
+| F08 | Kiểm toán | Nhật ký thao tác lưu trong SQL Server |
 
 ## 4. Kiến trúc
 
 - Giao diện: React + TypeScript, Vinext, Recharts, CSS responsive.
-- Server: API route /api/state.
-- CSDL: Cloudflare D1 (SQLite) + Drizzle ORM.
-- Hosting: Sites/Cloudflare Workers, private.
-- Có 7 bảng: departments, arrivals, shifts, supplies, equipment, purchase_orders, activities.
+- Backend: Express, xác thực theo tài khoản MedPulse. Frontend truy cập qua proxy `/api/sql` khi chạy cục bộ.
+- CSDL: Microsoft SQL Server.
+- Các bảng nghiệp vụ chính: departments, arrivals, shifts, supplies, equipment, purchase_orders, activities.
 
 Quan hệ cơ sở dữ liệu:
 
@@ -87,8 +86,7 @@ Chi phí = số lượng đề xuất × đơn giá giả lập. Đơn mua chỉ
 
 | Phương thức | Thao tác | Kết quả |
 | --- | --- | --- |
-| GET /api/state | Đọc | Toàn bộ dữ liệu tổng hợp phục vụ dashboard |
-| POST seed | Khởi tạo | Nạp dữ liệu mô phỏng một lần khi CSDL trống |
+| GET /api/state | Đọc | Dữ liệu vận hành theo quyền tài khoản |
 | POST beds | Cập nhật | Số giường đã dùng; chặn vượt tổng giường |
 | POST shift | Cập nhật | Số bác sĩ/điều dưỡng của ca |
 | POST stock | Giao dịch | Nhập/xuất kho; chặn số lượng tồn âm |
@@ -100,7 +98,7 @@ Chi phí = số lượng đề xuất × đơn giá giả lập. Đơn mua chỉ
 
 | Mã | Kịch bản | Mong đợi |
 | --- | --- | --- |
-| T01 | Mở lần đầu | Tự sinh dữ liệu mẫu, hiển thị dashboard |
+| T01 | Mở lần đầu | Đăng nhập và hiển thị dashboard từ dữ liệu SQL Server đã có |
 | T02 | Cập nhật giường khoa Cấp cứu | KPI, công suất, cảnh báo, nhật ký thay đổi |
 | T03 | Nhập 100 khẩu trang N95 | Tồn tăng 100, cảnh báo tính lại |
 | T04 | Xuất vượt tồn | API từ chối, không âm kho |
